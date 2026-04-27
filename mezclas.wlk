@@ -42,8 +42,6 @@ object coctel {
       return 0
     }
     const dosisPorBebida = dosisConsumida / bebidas.size()
-    var producto = 1
-    bebidas.forEach({ b => producto = producto * b.rendimientoQueOtorga(dosisPorBebida) })
-    return producto
+    return bebidas.fold(1, { acc, b => acc * b.rendimientoQueOtorga(dosisPorBebida) })
   }
 }
