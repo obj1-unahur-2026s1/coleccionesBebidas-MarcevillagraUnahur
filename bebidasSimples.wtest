@@ -1,0 +1,19 @@
+import bebidasSimples.*
+
+describe "Tests de Bebidas Simples" {
+  test "Whisky otorga rendimiento 0.9 elevado a la dosis" {
+    assert.equals(0.81, whisky.rendimientoQueOtorga(2))
+  }
+
+  test "Terere otorga 1 de rendimiento si 0.1 * dosis es menor a 1" {
+    assert.equals(1, terere.rendimientoQueOtorga(5))
+  }
+
+  test "Terere otorga mas de 1 si la dosis es alta" {
+    assert.equals(2, terere.rendimientoQueOtorga(20))
+  }
+
+  test "Cianuro siempre otorga 0" {
+    assert.equals(0, cianuro.rendimientoQueOtorga(100))
+  }
+}

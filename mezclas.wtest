@@ -1,0 +1,38 @@
+import bebidasSimples.*
+import mezclas.*
+
+describe "Tests de Mezclas" {
+  method initialize() {
+    licuadoDeFrutas.limpiarIngredientes()
+    coctel.limpiarBebidas()
+  }
+
+  test "Licuado de frutas con nutrientes 10 y 20 da rendimiento correcto para 1000 cm3" {
+    licuadoDeFrutas.agregarIngrediente(10)
+    licuadoDeFrutas.agregarIngrediente(20)
+    // dosis 1000 / 1000 * 30 = 30
+    assert.equals(30, licuadoDeFrutas.rendimientoQueOtorga(1000))
+  }
+
+  test "Agua saborizada con whisky de bebida base" {
+    aguaSaborizada.bebidaBase (whisky)
+    // dosis 4 => bebidaBase recibe 1. whisky(1) = 0.9. Total = 1 + 0.9 = 1.9
+    assert.equals(1.9, aguaSaborizada.rendimientoQueOtorga(4))
+  }
+
+  test "Coctel con whisky y terere" {
+    coctel.agregarBebida(whisky)
+    coctel.agregarBebida(terere)
+    // dosis 2 => cada uno recibe 1.
+    // whisky(1) = 0.9
+    // terere(1) = 1.max(0.1 * 1) = 1
+    // coctel = 0.9 * 1 = 0.9
+    assert.equals(0.9, coctel.rendimientoQueOtorga(2))
+  }
+
+  test "Coctel con cianuro da 0" {
+    coctel.agregarBebida(whisky)
+    coctel.agregarBebida(cianuro)
+    assert.equals(0, coctel.rendimientoQueOtorga(10))
+  }
+}

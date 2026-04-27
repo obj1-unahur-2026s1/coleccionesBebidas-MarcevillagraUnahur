@@ -1,18 +1,18 @@
-import bebidas.*
+import bebidasSimples.*
+import mezclas.*
+
 object tito {
-  var sustanciaActual = whisky
-  var dosisConsumida = 0
+  var property sustanciaActual = whisky
+  var property dosisConsumida = 0
  
   method peso() = 70
   method inerciaBase() = 490
+  
   method velocidad() = self.rendimiento() * self.inerciaBase() / self.peso() 
   method rendimiento() = sustanciaActual.rendimientoQueOtorga(dosisConsumida)
-  method sustanciaActual() = sustanciaActual
-  method dosisConsumida() = dosisConsumida
 
   method consumir(cantidad, bebida) {
-    sustanciaActual = bebida
-    dosisConsumida = cantidad
+    self.sustanciaActual (bebida)
+    self.dosisConsumida (cantidad)
   }
-  
 }
